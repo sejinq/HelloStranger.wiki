@@ -1,5 +1,5 @@
 # c9 test
-- Routes : [라우팅 목록](https://github.com/dobeeisfree/HelloStranger/blob/test-sever/route.log)
+- Routes : [라우팅 목록](https://github.com/dobeeisfree/HelloStranger/blob/master/route.log)
 - Host : https://hello-stranger-dobeeisfree.c9users.io
 
 - Request : 안드로이드 요청
