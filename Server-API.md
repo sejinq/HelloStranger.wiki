@@ -21,6 +21,7 @@
 즉 아래와 같이 **Request** 날려준다면<br>
 `Host/v1/users/new?foreigners[name]=sejin&amp;foreigners[password]=1234dwd&amp;foreigners[lang]=0&amp;foreigners[for_taboo]=0`<br>
 <br>
+위의 Request의 {VALUES=PARAMS}는 각 api 마다 다르므로 유의하자<br>
 실제 **Response** 는 (json 예시)
 ```JSON
 {
@@ -29,8 +30,7 @@
     "password": "1234dwd",
     "keep": "",
     "for_taboo": 0,
-    "lang": 0,
-    "auth_token": null
+    "lang": 0
 }
 ```
 
@@ -63,7 +63,6 @@
   "keep": "",
   "for_taboo": 0,
   "lang": 0,
-  "auth_token": null
 }
 ```
 `status 200 OK`
@@ -74,7 +73,7 @@
 <br>
 
 ### 2. 로그인
-#### description : User 모델에 auth_token값을 부여해준다.
+#### description : User 모델을 반환한다.
 #### `GET /v1/users/login?{VALUES=PARAMS}` HTTP/1.1
 #### {VALUES=PARAMS} :
 |  VALUES  |  PARAMS |
@@ -89,8 +88,7 @@
   "password": "1234dwd",
   "keep": "",
   "for_taboo": 0,
-  "lang": 0,
-  "auth_token": "782de1cbdd444b6c90e93ed254bac8a5"
+  "lang": 0
 }
 ```
 `status 200 OK`
@@ -107,53 +105,7 @@
 <br>
 <br>
 
-### 3. 로그인 확인
-#### description : 해당 유저 모델의 auth_token 값을 확인해 메세지를 반환.
-#### `GET /v1/users/check_auth_token?{VALUES=PARAMS}` HTTP/1.1
-#### {VALUES=PARAMS} :
-|  VALUES  |  PARAMS |
-|:--------:|:-------:|
-| user_id     | 5   |
-#### Response :
-* 로그인 된 경우
-```JSON
-"hello, stranger!"
-```
-`status 200 OK`
-
-* 로그인이 안되었다면 :
-```JSON
-"Please, login again"
-```
-`status 200 OK`
-
-<br>
-<br>
-<br>
-
-### 4. 로그아웃
-#### description : 해당 유저 모델의 auth_token 값을 확인하고 nil값 부여
-#### `GET /v1/users/logout?{VALUES=PARAMS}` HTTP/1.1
-#### {VALUES=PARAMS} :
-|  VALUES  |  PARAMS |
-|:--------:|:-------:|
-| id     | 5   |
-#### Response :
-* 로그아웃
-
-`status 200 OK`
-
-* 존재하지 않는 id 입력한 경우 :
-```JSON
-null
-```
-`status 404 Not Found`
-
-<br>
-<br>
-<br>
-
-### 5. 회원 조회
+### 3. 회원 조회
 #### description : 해당 유저 아이디값을 받아 유저모델을 반환한다.
 #### `GET /v1/users/{PARAMS}` HTTP/1.1
 #### {PARAMS} :
@@ -169,8 +121,7 @@ null
   "password": "1234dwd",
   "keep": "",
   "for_taboo": 0,
-  "lang": 0,
-  "auth_token": "e6d89b76f0c3459dbbccd5a30faa88ef"
+  "lang": 0
 }
 ```
 `status 200 OK`
@@ -185,7 +136,7 @@ null
 <br>
 <br>
 
-### 6. 모든 회원 조회
+### 4. 모든 회원 조회
 #### description : 해당 유저 유저모델을 반환한다.
 #### `GET /v1/users` HTTP/1.1
 #### Response :
@@ -199,8 +150,7 @@ null
       "password": "1234dwd",
       "keep": "",
       "for_taboo": 0,
-      "lang": 0,
-      "auth_token": "e6d89b76f0c3459dbbccd5a30faa88ef"
+      "lang": 0
     },
     {
       "id": 6,
@@ -208,8 +158,7 @@ null
       "password": "12sd",
       "keep": "",
       "for_taboo": 0,
-      "lang": 0,
-      "auth_token": null
+      "lang": 0
     }
   ]
 }
@@ -220,7 +169,7 @@ null
 <br>
 <br>
 
-### 7. 회원 탈퇴
+### 5. 회원 탈퇴
 #### description : 해당 유저 유저모델을 삭제한다.
 #### `GET /v1/users/delete?{VALUES=PARAMS}` HTTP/1.1
 #### {VALUES=PARAMS} :
@@ -235,6 +184,22 @@ null
 <br>
 <br>
 <br>
+
+### 6. 타부 설정
+#### description : 해당 유저 유저모델을 업데이트.
+#### `GET /v1/users/delete?{VALUES=PARAMS}` HTTP/1.1
+#### {VALUES=PARAMS} :
+|  VALUES  |  PARAMS |
+|:--------:|:-------:|
+| user_id     | 1   |
+| taboo_id     | 5   |
+#### Response :
+* `status 200 ok` 또는 `status 404 Not Found`
+
+<br>
+<br>
+<br>
+
 <hr>
 
 ## Keep
@@ -269,7 +234,7 @@ null
 #### {VALUES=PARAMS} :
 |  VALUES  |  PARAMS |
 |:--------:|:-------:|
-| id     | 7   |
+| user_id     | 7   |
 #### Response :
 ```JSON
 {
@@ -340,7 +305,7 @@ null
 #### {VALUES=PARAMS} :
 |  VALUES  |  PARAMS |
 |:--------:|:-------:|
-| id     | 7   |
+| user_id     | 7   |
 #### Response :
 * 킵이 모두 비워진 경우
 ```JSON
