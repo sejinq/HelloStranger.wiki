@@ -333,10 +333,11 @@ null
 * 해당 매장의 메뉴를 가져온다.
 ```JSON
 {
+  "store_id": 1,
   "menu": [
     {
-      "id": 33,
-      "store_id": 9,
+      "id": 1,
+      "store_id": 1,
       "price": 9000,
       "checked_menu": true,
       "quick_menu": true,
@@ -353,15 +354,15 @@ null
       "like_eng": 0,
       "like_jpn": 0,
       "like_chn": 0,
-      "created_at": "2016-11-27T00:25:26.000+09:00",
-      "updated_at": "2016-11-27T00:25:26.000+09:00",
-      "food_picture": {
+      "created_at": "2016-12-04T17:05:16.000+09:00",
+      "updated_at": "2016-12-04T17:05:16.000+09:00",
+      "picture": {
         "url": null
       }
     },
     {
-      "id": 34,
-      "store_id": 9,
+      "id": 2,
+      "store_id": 1,
       "price": 5000,
       "checked_menu": true,
       "quick_menu": true,
@@ -378,18 +379,18 @@ null
       "like_eng": 0,
       "like_jpn": 0,
       "like_chn": 0,
-      "created_at": "2016-11-27T00:25:26.000+09:00",
-      "updated_at": "2016-11-27T00:25:26.000+09:00",
-      "food_picture": {
+      "created_at": "2016-12-04T17:05:16.000+09:00",
+      "updated_at": "2016-12-04T17:05:16.000+09:00",
+      "picture": {
         "url": null
       }
     },
     {
-      "id": 35,
-      "store_id": 9,
+      "id": 3,
+      "store_id": 1,
       "price": 4000,
       "checked_menu": true,
-      "quick_menu": true,
+      "quick_menu": false,
       "foodglossary_id": 1000,
       "foodstuff_id": 1,
       "foodstuff_id_2": 2,
@@ -403,18 +404,18 @@ null
       "like_eng": 0,
       "like_jpn": 0,
       "like_chn": 0,
-      "created_at": "2016-11-27T00:25:26.000+09:00",
-      "updated_at": "2016-11-27T00:25:26.000+09:00",
-      "food_picture": {
+      "created_at": "2016-12-04T17:05:16.000+09:00",
+      "updated_at": "2016-12-04T17:05:16.000+09:00",
+      "picture": {
         "url": null
       }
     },
     {
-      "id": 36,
-      "store_id": 9,
+      "id": 4,
+      "store_id": 1,
       "price": 2000,
       "checked_menu": true,
-      "quick_menu": true,
+      "quick_menu": false,
       "foodglossary_id": 2000,
       "foodstuff_id": 4,
       "foodstuff_id_2": 3,
@@ -428,10 +429,35 @@ null
       "like_eng": 0,
       "like_jpn": 0,
       "like_chn": 0,
-      "created_at": "2016-11-27T00:25:26.000+09:00",
-      "updated_at": "2016-11-27T00:25:26.000+09:00",
-      "food_picture": {
+      "created_at": "2016-12-04T17:05:16.000+09:00",
+      "updated_at": "2016-12-04T17:05:16.000+09:00",
+      "picture": {
         "url": null
+      }
+    },
+    {
+      "id": 37,
+      "store_id": 1,
+      "price": 2016,
+      "checked_menu": false,
+      "quick_menu": false,
+      "foodglossary_id": 2039,
+      "foodstuff_id": 2,
+      "foodstuff_id_2": 1,
+      "taste_id": 1,
+      "cookingmethod_id": 1,
+      "count_kor": 0,
+      "count_eng": 0,
+      "count_jpn": 0,
+      "count_chn": 0,
+      "like_kor": 0,
+      "like_eng": 0,
+      "like_jpn": 0,
+      "like_chn": 0,
+      "created_at": "2016-12-05T21:03:14.000+09:00",
+      "updated_at": "2016-12-05T21:03:14.000+09:00",
+      "picture": {
+        "url": "http://s3.ap-northeast-2.amazonaws.com/stranger-store/uploads/menu/picture/37/__.png"
       }
     }
   ]
@@ -499,6 +525,37 @@ null
 <br>
 <br>
 <br>
+
+### 3. 매장 조회
+#### description : 매장을 조회한다.
+#### `GET /v1/streets/get_here_store?{VALUES=PARAMS}` HTTP/1.1
+#### {VALUES=PARAMS} :
+|  VALUES  | PARAMS |
+|:--------:|:------:|
+| store_id | 1     |
+#### Response :
+```JSON
+{
+  "id": 1,
+  "owner_id": 1,
+  "name": "미까페",
+  "location": "상도동",
+  "beacon_id": "uzqxdbpwheomjatgklrs170350",
+  "business_id": null,
+  "category": 0,
+  "open_time": "01:00",
+  "close_time": "05:00",
+  "created_at": "2016-12-04T17:05:16.000+09:00",
+  "updated_at": "2016-12-04T17:05:16.000+09:00",
+  "main_picture": {
+    "url": null
+  }
+}
+```
+<br>
+<br>
+<br>
+
 <hr>
 
 ## Transfer
