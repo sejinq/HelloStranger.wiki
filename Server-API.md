@@ -39,12 +39,14 @@
 <br>
 <hr>
 
+
 ## User
 <br>
-### 1. 회원가입
-#### description : User 모델을 데이터베이스에 생성한다
-#### `GET /v1/users/new?{VALUES=PARAMS}` HTTP/1.1
-#### {VALUES=PARAMS} :
+
+### 1. 회원가입  
+#### description : User 모델을 데이터베이스에 생성한다  
+#### `GET /v1/users/new?{VALUES=PARAMS}` HTTP/1.1  
+#### {VALUES=PARAMS} :  
 
 | VALUES | PARAMS |
 |:---------|:--------------------|
